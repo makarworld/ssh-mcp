@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ssh-mcp"
+version = "0.1.0"
+description = "Local MCP server that keeps pooled SSH connections and hides credentials from agents"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "mcp>=2,<3",
+    "paramiko>=3.4",
+    "PySocks>=1.7.1",
+]
+
+[project.scripts]
+ssh-mcp = "ssh_mcp.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"

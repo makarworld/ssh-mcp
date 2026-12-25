@@ -1,0 +1,44 @@
+# ssh-mcp configuration example.
+# Copy to:
+#   Windows:     %APPDATA%\ssh-mcp\config.toml
+#   Linux/macOS: ~/.config/ssh-mcp/config.toml
+# or set SSH_MCP_CONFIG=/path/to/config.toml
+
+[defaults]
+connect_timeout_s = 15
+command_timeout_s = 60
+max_output_chars = 100000
+# Optional default proxy used by servers with proxy = "auto".
+# Allowed: "direct" or socks5://host:port | socks5h://host:port | http://host:port
+# proxy = "socks5://127.0.0.1:10809"
+
+[[servers]]
+name = "example-key"
+host = "ssh.example.com"
+port = 22
+user = "deploy"
+auth = "key"                              # key | password | agent ; default "agent"
+key = "~/.ssh/id_ed25519"
+# key_pass = "..."                        # avoid plaintext secrets; prefer env var
+# key_pass_env = "SSH_MCP_EXAMPLE_KEY_PASS" # optional passphrase env var
+proxy = "auto"                            # auto | direct | socks5://host:port | http://host:port
+description = "example server using key auth"
+# connect_timeout_s = 15                  # optional per-server overrides
+# command_timeout_s = 60
+# max_output_chars = 100000
+
+[[servers]]
+name = "example-agent"
+host = "agent.example.com"
+user = "deploy"
+auth = "agent"
+proxy = "direct"
+description = "example server using ssh-agent / default keys"
+
+[[servers]]
+name = "example-password"
+host = "password.example.com"
+user = "deploy"
+auth = "password"
+password_env = "SSH_MCP_EXAMPLE_PASSWORD"
+description = "example server using password from environment"
