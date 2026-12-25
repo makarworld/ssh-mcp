@@ -143,6 +143,10 @@ On failure, results contain `{"ok": false, "error": "..."}`. `run_command` sets 
 - No TUI or interactive sessions are supported, and the remote working directory is not preserved between commands.
 - SFTP upload/download can read and write local paths accessible to the `ssh-mcp` process.
 
+## Agent skill
+
+`skills/ssh-mcp/SKILL.md` is an always-on skill for coding agents: use MCP `ssh-mcp` for every SSH/VPS task instead of ad-hoc paramiko/ssh scripts. Copy it to `~/.claude/skills/ssh-mcp/SKILL.md` and add an always-on rule (see your agent's rules/skills directory).
+
 ## Development
 
 Tests use only the standard library `unittest` with fake Paramiko/socket objects; no real network connections, SSH servers, or secrets are needed.
